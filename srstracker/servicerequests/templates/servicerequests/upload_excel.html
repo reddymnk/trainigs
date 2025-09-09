@@ -1,0 +1,32 @@
+<div style="max-width:600px;margin:auto;padding:20px;">
+    <h2>📂 Upload Excel File</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload</button>
+    </form>
+
+    {% if skipped_rows %}
+        <h3 style="color:red;">⚠️ Skipped Rows</h3>
+        <table border="1" cellpadding="5" cellspacing="0">
+            <tr>
+                <th>Excel Row</th>
+                <th>Data</th>
+            </tr>
+            {% for row_num, row_data in skipped_rows %}
+            <tr>
+                <td>{{ row_num }}</td>
+                <td>{{ row_data }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>

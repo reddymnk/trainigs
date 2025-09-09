@@ -1,0 +1,11 @@
+{% extends "servicerequests/base.html" %}
+{% extends "tracker/base.html" %}
+{% block content %}
+<h2>Edit Service Request</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">💾 Save</button>
+    <a href="{% url 'request_list' %}">Cancel</a>
+</form>
+{% endblock %}

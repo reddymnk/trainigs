@@ -1,0 +1,8 @@
+<h2>Edit Service Request {{ sr.sr_number }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+  <a href="{% url 'request_list' %}">Cancel</a>
+</form>

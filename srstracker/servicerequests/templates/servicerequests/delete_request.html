@@ -1,0 +1,10 @@
+{% extends "tracker/base.html" %}
+{% block content %}
+<h2>Are you sure you want to delete this request?</h2>
+<p><b>{{ sr.sr_number }}</b> - {{ sr.description }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">🗑 Confirm Delete</button>
+    <a href="{% url 'request_list' %}">Cancel</a>
+</form>
+{% endblock %}
